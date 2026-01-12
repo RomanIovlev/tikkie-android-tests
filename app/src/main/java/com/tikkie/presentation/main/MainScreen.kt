@@ -33,14 +33,14 @@ fun MainScreen(
     viewModel: MainViewModel = koinViewModel()
 ) {
     val paymentRequests by viewModel.paymentRequests.collectAsStateWithLifecycle()
-    
+
     Scaffold(
         topBar = { TikkieTopBar() },
         bottomBar = { BottomNavigationBar() },
         floatingActionButton = {
             TikkieAddButton(
                 onClick = onNavigateToCreateRequest,
-                modifier = Modifier.testTag("fab_create_request")
+                modifier = Modifier.testTag("btn_add_payment")
             )
         },
         containerColor = DarkBackground
@@ -98,7 +98,7 @@ fun BottomNavigationBar(
                 unselectedTextColor = IconGray
             )
         )
-        
+
         NavigationBarItem(
             selected = false,
             onClick = { },
@@ -134,7 +134,7 @@ fun BottomNavigationBar(
                 unselectedTextColor = IconGray
             )
         )
-        
+
         NavigationBarItem(
             selected = false,
             onClick = { },

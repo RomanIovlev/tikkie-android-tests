@@ -2,71 +2,51 @@ package com.tikkie.pageobjects
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.junit4.ComposeTestRule
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import com.tikkie.base.BaseTest
 import io.qameta.allure.kotlin.Allure.step
 
-/**
- * Page Object for Request Step 1 - Amount Screen
- * 
- * This class encapsulates all interactions with the amount entry screen.
- */
-class RequestStep1Page(pages: Pages, composeTestRule: ComposeTestRule) : BasePage(pages, composeTestRule) {
-    
-    // Test tags
-    private val INPUT_AMOUNT = "input_amount"
-    private val BTN_NEXT = "btn_next_step1"
-    
-    /**
-     * Wait for amount screen to load
-     */
-    override fun waitForScreenToLoad() {
-        step("Wait for Amount Screen to load") {
-            waitForElement(INPUT_AMOUNT)
-        }
-    }
-    
-    /**
-     * Enter amount
-     */
+class RequestStep1Page(test: BaseTest) : BasePage(test) {
+    val amountInput = element("input_amount")
+    val nextButton = element("btn_next_step1")
+
     fun enterAmount(amount: String): RequestStep1Page {
         step("Enter amount: $amount") {
-            waitForScreenToLoad()
-            enterTextByTag(INPUT_AMOUNT, amount)
+            amountInput.performTextInput(amount)
+            // Wait a bit for UI to update
+            Thread.sleep(300)
         }
         return this
     }
-    
-    /**
-     * Verify next button is displayed and enabled
-     */
+
     fun verifyNextButtonEnabled(): RequestStep1Page {
-        step("Verify Next button is enabled") {
-            getNodeByTag(BTN_NEXT)
-                .assertIsDisplayed()
-                .assertIsEnabled()
+        step("Verify next button is enabled") {
+            testRule.waitUntil(5000) {
+                try {
+                    nextButton.assertIsDisplayed()
+                    nextButton.assertIsEnabled()
+                    true
+                } catch (e: AssertionError) {
+                    false
+                }
+            }
         }
         return this
     }
-    
-    /**
-     * Click next button
-     */
+
     fun clickNext(): RequestStep2Page {
-        step("Click Next button") {
+        step("Click next button") {
             verifyNextButtonEnabled()
-            clickByTag(BTN_NEXT)
+            nextButton.performClick()
         }
-        return pages.requestStep2Page.apply { waitForScreenToLoad() }
+        return requestStep2Page
     }
-    
-    /**
-     * Complete step 1 - enter amount and proceed
-     */
+
     fun completeStep(amount: String): RequestStep2Page {
-        step("Complete Step 1 with amount: $amount") {
+        step("Complete step 1 with amount: $amount") {
             enterAmount(amount)
         }
         return clickNext()
     }
 }
-

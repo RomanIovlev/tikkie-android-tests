@@ -1,58 +1,28 @@
 package com.tikkie.base
 
+import PageProvider
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.tikkie.MainActivity
-import com.tikkie.pageobjects.Pages
-import io.qameta.allure.kotlin.junit4.AllureJunit4
+import com.tikkie.pageobjects.MainPage
+import com.tikkie.pageobjects.PaymentDetailsPage
+import com.tikkie.pageobjects.RequestStep1Page
+import com.tikkie.pageobjects.RequestStep2Page
 import org.junit.Rule
 import org.junit.rules.TestName
 
-/**
- * Base Test class with common setup and utilities
- * 
- * All test classes should extend this class to get:
- * - ComposeTestRule setup
- * - Allure reporting integration
- * - Common test utilities
- * - Centralized access to all page objects via 'pages' property
- */
-abstract class BaseTest {
-    
+abstract class BaseTest : PageProvider {
     @get:Rule
-    val composeTestRule = createAndroidComposeRule<MainActivity>()
-    
+    val testRule = createAndroidComposeRule<MainActivity>()
+
     @get:Rule
     val testName = TestName()
-    
-    @get:Rule
-    val allureRule = AllureJunit4()
-    
-    /**
-     * Pages context - provides access to all page objects
-     * 
-     * Usage:
-     * - pages.mainPage
-     * - pages.paymentDetailsPage
-     * - pages.requestStep1Page
-     * - pages.requestStep2Page
-     */
-    protected val pages: Pages by lazy {
-        Pages(composeTestRule)
-    }
-    
-    /**
-     * Take screenshot with custom name (for debugging)
-     */
-    protected fun takeScreenshot(name: String) {
-        // Screenshot implementation can be added here
-        // For now, it's a placeholder for future enhancement
-    }
-    
-    /**
-     * Wait for a specific duration (use sparingly, prefer explicit waits)
-     */
-    protected fun waitFor(milliseconds: Long) {
-        Thread.sleep(milliseconds)
-    }
-}
 
+    fun openTikkieApp(): MainPage {
+        return MainPage(this).apply { paymentList.assertIsDisplayed() }
+    }
+    override val mainPage: MainPage get() = MainPage(this)
+    override val paymentDetailsPage: PaymentDetailsPage get() = PaymentDetailsPage(this)
+    override val requestStep1Page: RequestStep1Page get() = RequestStep1Page(this)
+    override val requestStep2Page: RequestStep2Page get() = RequestStep2Page(this)
+}
