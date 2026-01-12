@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Tikkie</string>
+    
+    <!-- Main Screen -->
+    <string name="tikkies_tab">Tikkies</string>
+    <string name="deals_tab">Deals</string>
+    <string name="groepjes_tab">Groepjes</string>
+    
+    <!-- Request Payment -->
+    <string name="whats_the_amount">What\'s the amount?</string>
+    <string name="amount_hint">You can request back a maximum of €950.</string>
+    <string name="payer_may_choose">Payer may choose amount</string>
+    <string name="account_label">Account: %s</string>
+    <string name="what_is_it_for">What is it for?</string>
+    <string name="sharing_text">Sharing text</string>
+    <string name="share_message_template">Please could you pay me € %s for \'%s\' at https://tikkie.me/pay/</string>
+    
+    <!-- Payment Details -->
+    <string name="tikkie_of">Tikkie of € %.2f p.p.</string>
+    <string name="paid_status">Paid %dx - expired</string>
+    <string name="total_settled_up">Total settled up € %.2f</string>
+    <string name="tikkie_id">Tikkie ID: %s</string>
+    <string name="execution_date">Execution date: %s</string>
+    <string name="paid_on_account">You were paid on account: %s</string>
+    <string name="created_on">Created on: %s</string>
+    <string name="delete">Delete</string>
+</resources>

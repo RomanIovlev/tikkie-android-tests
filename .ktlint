@@ -1,0 +1,4 @@
+# .ktlint configuration
+disabled_rules=import-ordering
+android=true
+
