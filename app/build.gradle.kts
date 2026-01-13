@@ -91,7 +91,7 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
 
     // Compose Navigation - Updated to 2.8.0 to support Lifecycle 2.8.0 LocalLifecycleOwner
-    implementation("androidx.navigation:navigation-compose:2.8.0")
+    implementation("androidx.navigation:navigation-compose:2.9.6")
 
     // Lifecycle
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.0")
@@ -126,7 +126,7 @@ dependencies {
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
-    androidTestImplementation("androidx.navigation:navigation-testing:2.8.0")
+    androidTestImplementation("androidx.navigation:navigation-testing:2.9.6")
     androidTestImplementation("io.insert-koin:koin-test:3.5.6")
     androidTestImplementation("io.insert-koin:koin-test-junit4:3.5.6")
     
