@@ -124,7 +124,7 @@ dependencies {
     androidTestImplementation(composeBom)
     androidTestImplementation("junit:junit:4.13.2") // Added JUnit 4 for instrumentation tests
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     androidTestImplementation("androidx.navigation:navigation-testing:2.8.0")
     androidTestImplementation("io.insert-koin:koin-test:3.5.6")
