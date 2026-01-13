@@ -1,12 +1,9 @@
 package com.tikkie.pageobjects
 
 import PageProvider
-import androidx.compose.ui.test.SemanticsNodeInteraction
-import androidx.compose.ui.test.SemanticsNodeInteractionCollection
 import androidx.compose.ui.test.junit4.ComposeTestRule
-import androidx.compose.ui.test.onAllNodesWithTag
-import androidx.compose.ui.test.onNodeWithTag
 import com.tikkie.base.BaseTest
+import com.tikkie.utils.*
 
 abstract class BasePage(
     protected val test: BaseTest
@@ -14,11 +11,19 @@ abstract class BasePage(
     protected val testRule: ComposeTestRule
         get() = test.testRule
 
-    protected val element: (String) -> SemanticsNodeInteraction = { testId ->
-        testRule.onNodeWithTag(testId)
+    protected val button: (String) -> UIButton = { testId ->
+        UIButton(testId, testRule)
     }
 
-    protected val listOfElements: (String) -> SemanticsNodeInteractionCollection = { testId ->
-        testRule.onAllNodesWithTag(testId)
+    protected val inputField: (String) -> UIInputField = { testId ->
+        UIInputField(testId, testRule)
+    }
+
+    protected val text: (String) -> UIElement = { testId ->
+        UIElement(testId, testRule)
+    }
+
+    protected val listOfElements: (String) -> UIList = { testId ->
+        UIList(testId, testRule)
     }
 }

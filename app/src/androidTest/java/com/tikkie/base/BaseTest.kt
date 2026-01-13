@@ -8,12 +8,19 @@ import com.tikkie.pageobjects.MainPage
 import com.tikkie.pageobjects.PaymentDetailsPage
 import com.tikkie.pageobjects.RequestStep1Page
 import com.tikkie.pageobjects.RequestStep2Page
+import com.tikkie.utils.initElementInteractions
+import org.junit.Before
 import org.junit.Rule
 import org.junit.rules.TestName
 
 abstract class BaseTest : PageProvider {
     @get:Rule
     val testRule = createAndroidComposeRule<MainActivity>()
+    
+    @Before
+    fun setupInteractions() {
+        initElementInteractions(testRule)
+    }
 
     @get:Rule
     val testName = TestName()

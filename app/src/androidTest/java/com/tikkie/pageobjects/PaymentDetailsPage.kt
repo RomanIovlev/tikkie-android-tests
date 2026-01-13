@@ -1,74 +1,22 @@
 package com.tikkie.pageobjects
 
-import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertTextContains
-import androidx.compose.ui.test.assertTextEquals
-import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.*
 import com.tikkie.base.BaseTest
 import io.qameta.allure.kotlin.Allure.step
 
 class PaymentDetailsPage(test: BaseTest) : BasePage(test) {
-    val description = element("detail_description")
-    val subtitle = element("detail_subtitle")
-    val status = element("detail_status")
-    val totalAmount = element("detail_total_amount")
-    val backButton = element("btn_back_to_payments")
+    val description = text("detail_description")
+    val subtitle = text("detail_subtitle")
+    val status = text("detail_status")
+    val totalAmount = text("detail_total_amount")
+    val backButton = button("btn_back_to_payments")
 
-    fun verifyDescription(expectedDescription: String): PaymentDetailsPage {
-        step("Verify description is '$expectedDescription'") {
-            description
-                .assertIsDisplayed()
-                .assertTextEquals(expectedDescription)
-        }
-        return this
-    }
-
-    fun verifySubtitleContainsAmount(amount: String): PaymentDetailsPage {
-        step("Verify subtitle contains amount '$amount'") {
-            subtitle
-                .assertIsDisplayed()
-                .assertTextContains(amount)
-        }
-        return this
-    }
-
-    fun verifyStatusDisplayed(): PaymentDetailsPage {
-        step("Verify status badge is displayed") {
-            status.assertIsDisplayed()
-        }
-        return this
-    }
-
-    fun verifyTotalAmount(amount: String): PaymentDetailsPage {
-        step("Verify total amount contains '$amount'") {
-            totalAmount
-                .assertIsDisplayed()
-                .assertTextContains(amount)
-        }
-        return this
-    }
-
-    fun verifyBackButtonDisplayed(): PaymentDetailsPage {
-        step("Verify back button is displayed") {
-            backButton.assertIsDisplayed()
-        }
-        return this
-    }
-
-    fun clickBackToPayments(): MainPage {
-        step("Click back to payments button") {
-            backButton.performClick()
-        }
-        return mainPage
-    }
-
-    fun verifyAllDetails(description: String, amount: String): PaymentDetailsPage {
+    fun verifyAllDetails(expectedDescription: String, amount: String): PaymentDetailsPage {
         step("Verify all payment details") {
-            verifyDescription(description)
-            verifySubtitleContainsAmount(amount)
-            verifyStatusDisplayed()
-            verifyTotalAmount(amount)
-            verifyBackButtonDisplayed()
+            description.element.assertTextEquals(expectedDescription)
+            subtitle.element.assertTextContains(amount)
+            status.element.assertIsDisplayed()
+            totalAmount.element.assertTextContains(amount)
         }
         return this
     }

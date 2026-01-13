@@ -1,15 +1,23 @@
 package com.tikkie
 
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.tikkie.base.BaseTest
-import com.tikkie.testdata.TestData
+import com.tikkie.testdata.*
 import io.qameta.allure.kotlin.*
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 @Epic("Tikkie Payment App")
 class TikkieE2ETest : BaseTest() {
+
+    @Before
+    fun setup() {
+        openTikkieApp()
+    }
 
     @Test
     @Feature("Payment Management")
@@ -26,14 +34,13 @@ class TikkieE2ETest : BaseTest() {
         And I should be able to navigate back to the payments list
     """)
     fun testOpenExistingTransactionAndVerifyDetails() {
-        val (amount, description) = TestData.existingDinnerPayment()
+        val (amount, description) = existingDinnerPayment()
 
-        openTikkieApp()
-            .verifyPaymentsListDisplayed()
-            .clickPaymentCard(TestData.EXISTING_PAYMENT_ID_DINNER)
+        mainPage.firstPaymentCard.click()
+        paymentDetailsPage
             .verifyAllDetails(description, amount)
-            .clickBackToPayments()
-            .verifyPaymentsListDisplayed()
+            .backButton.click()
+        mainPage.paymentList.first.assertIsDisplayed()
     }
 
     @Test
@@ -51,17 +58,17 @@ class TikkieE2ETest : BaseTest() {
         And it should appear in the payments list with correct information
     """)
     fun testMakePaymentRequestAndVerifyData() {
-        val (amount, description) = TestData.qePayment()
+        val (amount, description) = qePayment()
 
-        openTikkieApp()
-            .clickCreatePaymentButton()
-            .completeStep(amount)
-            .completeStepAndShare(description)
+        mainPage.addPaymentButton.click()
+        requestStep1Page
+            .enterAmountAndClickNext(amount)
+        requestStep2Page
+            .enterDescriptionAndShare(description)
+        paymentDetailsPage
             .verifyAllDetails(description, amount)
-            .clickBackToPayments()
-            .verifyPaymentInList(description)
-            .verifyPaymentAmount(amount)
-            .verifyPaymentStatusDisplayed()
+            .backButton.click()
+        mainPage.verifyPayment(description, amount)
     }
 
     @Test
@@ -70,15 +77,15 @@ class TikkieE2ETest : BaseTest() {
     @Severity(SeverityLevel.NORMAL)
     @Description("Create a medium-sized payment request using predefined test data")
     fun testCreatePaymentWithPredefinedData() {
-        val (amount, description) = TestData.mediumPayment()
+        val (amount, description) = mediumPayment()
 
-        openTikkieApp()
-            .clickCreatePaymentButton()
-            .completeStep(amount)
-            .completeStepAndShare(description)
+        mainPage.addPaymentButton.click()
+        requestStep1Page.enterAmountAndClickNext(amount)
+        requestStep2Page.enterDescriptionAndShare(description)
+        paymentDetailsPage
             .verifyAllDetails(description, amount)
-            .clickBackToPayments()
-            .verifyPaymentInList(description)
+            .backButton.click()
+        mainPage.verifyPayment(description, amount)
     }
 
     @Test
@@ -87,15 +94,15 @@ class TikkieE2ETest : BaseTest() {
     @Severity(SeverityLevel.NORMAL)
     @Description("Create a small payment request (coffee scenario)")
     fun testCreateSmallPayment() {
-        val (amount, description) = TestData.smallPayment()
+        val (amount, description) = smallPayment()
 
-        openTikkieApp()
-            .clickCreatePaymentButton()
-            .completeStep(amount)
-            .completeStepAndShare(description)
-            .verifyDescription(description)
-            .clickBackToPayments()
-            .verifyPaymentsListDisplayed()
+        mainPage.addPaymentButton.click()
+        requestStep1Page.enterAmountAndClickNext(amount)
+        requestStep2Page.enterDescriptionAndShare(description)
+        paymentDetailsPage.description.element
+            .assertTextEquals(description)
+        paymentDetailsPage.backButton.click()
+        mainPage.paymentList.first.assertIsDisplayed()
     }
 
     @Test
@@ -104,14 +111,14 @@ class TikkieE2ETest : BaseTest() {
     @Severity(SeverityLevel.NORMAL)
     @Description("Create a large payment request")
     fun testCreateLargePayment() {
-        val (amount, description) = TestData.largePayment()
+        val (amount, description) = largePayment()
 
-        openTikkieApp()
-            .clickCreatePaymentButton()
-            .completeStep(amount)
-            .completeStepAndShare(description)
+        mainPage.addPaymentButton.click()
+        requestStep1Page.enterAmountAndClickNext(amount)
+        requestStep2Page.enterDescriptionAndShare(description)
+        paymentDetailsPage
             .verifyAllDetails(description, amount)
-            .clickBackToPayments()
-            .verifyPaymentInList(description)
+            .backButton.click()
+        mainPage.verifyPayment(description, amount)
     }
 }

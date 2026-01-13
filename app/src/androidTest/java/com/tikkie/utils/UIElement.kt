@@ -1,0 +1,47 @@
+package com.tikkie.utils
+
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.ComposeTestRule
+
+open class UIElement(
+    protected val testId: String,
+    protected val testRule: ComposeTestRule
+) {
+    protected val waitTimeout: Long = 5000
+
+    val element: SemanticsNodeInteraction
+        get() = testRule.onNodeWithTag(testId).also { node ->
+        testRule.waitForIdle()
+        try {
+            testRule.waitUntil(waitTimeout) {
+                try {
+                    node.assertIsDisplayed()
+                    true
+                } catch (e: AssertionError) {
+                    false
+                }
+            }
+        } catch (e: Exception) {
+            throw AssertionError(
+                "Element '$testId' not displayed within ${waitTimeout}ms", e)
+            }
+        }
+
+    val elementEnabled: SemanticsNodeInteraction
+        get() = testRule.onNodeWithTag(testId).also { node ->
+            testRule.waitForIdle()
+            try {
+                testRule.waitUntil(waitTimeout) {
+                    try {
+                        node.assertIsEnabled()
+                        true
+                    } catch (e: AssertionError) {
+                        false
+                    }
+                }
+            } catch (e: Exception) {
+                throw AssertionError(
+                    "Element '$testId' is not ready (not displayed or enabled) within ${waitTimeout}ms",e)
+            }
+        }
+}
