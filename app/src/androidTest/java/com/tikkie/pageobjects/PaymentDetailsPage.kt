@@ -1,6 +1,5 @@
 package com.tikkie.pageobjects
 
-import androidx.compose.ui.test.*
 import com.tikkie.base.BaseTest
 import io.qameta.allure.kotlin.Allure.step
 
@@ -13,10 +12,10 @@ class PaymentDetailsPage(test: BaseTest) : BasePage(test) {
 
     fun verifyAllDetails(expectedDescription: String, amount: String): PaymentDetailsPage {
         step("Verify all payment details") {
-            description.element.assertTextEquals(expectedDescription)
-            subtitle.element.assertTextContains(amount)
-            status.element.assertIsDisplayed()
-            totalAmount.element.assertTextContains(amount)
+            description.assertTextEquals(expectedDescription)
+            subtitle.assertTextContains(amount)
+            status.assertIsDisplayed()
+            totalAmount.assertTextContains(amount)
         }
         return this
     }

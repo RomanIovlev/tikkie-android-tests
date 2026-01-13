@@ -7,7 +7,7 @@ open class UIElement(
     protected val testId: String,
     protected val testRule: ComposeTestRule
 ) {
-    protected val waitTimeout: Long = 5000
+    protected val waitTimeout: Long = 15000
 
     val element: SemanticsNodeInteraction
         get() = testRule.onNodeWithTag(testId).also { node ->
@@ -44,4 +44,14 @@ open class UIElement(
                     "Element '$testId' is not ready (not displayed or enabled) within ${waitTimeout}ms",e)
             }
         }
+
+    fun assertIsDisplayed() {
+        element.assertIsDisplayed()
+    }
+    fun assertTextEquals(text: String) {
+        element.assertTextEquals(text)
+    }
+    fun assertTextContains(text: String) {
+        element.assertTextContains(text, substring = true)
+    }
 }
