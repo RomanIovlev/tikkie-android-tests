@@ -105,8 +105,8 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 
     // Koin for DI
-    implementation("io.insert-koin:koin-androidx-compose:3.5.6")
-    implementation("io.insert-koin:koin-android:3.5.6")
+    implementation("io.insert-koin:koin-androidx-compose:4.1.1")
+    implementation("io.insert-koin:koin-android:4.1.1")
 
     // Accompanist System UI Controller
     implementation("com.google.accompanist:accompanist-systemuicontroller:0.34.0")
@@ -127,8 +127,8 @@ dependencies {
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     androidTestImplementation("androidx.navigation:navigation-testing:2.8.0")
-    androidTestImplementation("io.insert-koin:koin-test:3.5.6")
-    androidTestImplementation("io.insert-koin:koin-test-junit4:3.5.6")
+    androidTestImplementation("io.insert-koin:koin-test:4.1.1")
+    androidTestImplementation("io.insert-koin:koin-test-junit4:4.1.1")
     
     // Allure reporting
     androidTestImplementation("io.qameta.allure:allure-kotlin-model:2.4.0")
