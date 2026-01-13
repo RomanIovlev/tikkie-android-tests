@@ -11,19 +11,20 @@ open class UIElement(
 
     val element: SemanticsNodeInteraction
         get() = testRule.onNodeWithTag(testId).also { node ->
-        testRule.waitForIdle()
-        try {
-            testRule.waitUntil(waitTimeout) {
-                try {
-                    node.assertIsDisplayed()
-                    true
-                } catch (e: AssertionError) {
-                    false
+            testRule.waitForIdle()
+            try {
+                testRule.waitUntil(waitTimeout) {
+                    try {
+                        node.assertIsDisplayed()
+                        true
+                    } catch (e: AssertionError) {
+                        false
+                    }
                 }
-            }
-        } catch (e: Exception) {
-            throw AssertionError(
-                "Element '$testId' not displayed within ${waitTimeout}ms", e)
+            } catch (e: Exception) {
+                throw AssertionError(
+                    "Element '$testId' was not displayed within ${waitTimeout}ms", e
+                )
             }
         }
 
@@ -41,16 +42,19 @@ open class UIElement(
                 }
             } catch (e: Exception) {
                 throw AssertionError(
-                    "Element '$testId' is not ready (not displayed or enabled) within ${waitTimeout}ms",e)
+                    "Element '$testId' was not ready (displayed and enabled) within ${waitTimeout}ms", e
+                )
             }
         }
 
     fun assertIsDisplayed() {
         element.assertIsDisplayed()
     }
+
     fun assertTextEquals(text: String) {
         element.assertTextEquals(text)
     }
+
     fun assertTextContains(text: String) {
         element.assertTextContains(text, substring = true)
     }

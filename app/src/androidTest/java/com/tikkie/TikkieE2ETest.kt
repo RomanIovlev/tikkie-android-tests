@@ -1,11 +1,10 @@
 package com.tikkie
 
-import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertTextEquals
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.tikkie.base.BaseTest
 import com.tikkie.testdata.*
 import io.qameta.allure.kotlin.*
+import io.qameta.allure.kotlin.SeverityLevel.*
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -22,7 +21,7 @@ class TikkieE2ETest : BaseTest() {
     @Test
     @Feature("Payment Management")
     @Story("View Payment Details")
-    @Severity(SeverityLevel.CRITICAL)
+    @Severity(CRITICAL)
     @Description("""
         As a user
         I want to view details of existing payments
@@ -40,13 +39,13 @@ class TikkieE2ETest : BaseTest() {
         paymentDetailsPage
             .verifyAllDetails(description, amount)
             .backButton.click()
-        mainPage.paymentList.first.assertIsDisplayed()
+        mainPage.paymentList.assertIsDisplayed()
     }
 
     @Test
     @Feature("Payment Management")
     @Story("Create Payment Request")
-    @Severity(SeverityLevel.CRITICAL)
+    @Severity(CRITICAL)
     @Description("""
         As a user
         I want to create a new payment request
@@ -74,7 +73,7 @@ class TikkieE2ETest : BaseTest() {
     @Test
     @Feature("Payment Management")
     @Story("Create Payment Request")
-    @Severity(SeverityLevel.NORMAL)
+    @Severity(NORMAL)
     @Description("Create a medium-sized payment request using predefined test data")
     fun testCreatePaymentWithPredefinedData() {
         val (amount, description) = mediumPayment()
@@ -91,7 +90,7 @@ class TikkieE2ETest : BaseTest() {
     @Test
     @Feature("Payment Management")
     @Story("Create Payment Request")
-    @Severity(SeverityLevel.NORMAL)
+    @Severity(NORMAL)
     @Description("Create a small payment request (coffee scenario)")
     fun testCreateSmallPayment() {
         val (amount, description) = smallPayment()
@@ -99,16 +98,16 @@ class TikkieE2ETest : BaseTest() {
         mainPage.addPaymentButton.click()
         requestStep1Page.enterAmountAndClickNext(amount)
         requestStep2Page.enterDescriptionAndShare(description)
-        paymentDetailsPage.description.element
+        paymentDetailsPage.description
             .assertTextEquals(description)
         paymentDetailsPage.backButton.click()
-        mainPage.paymentList.first.assertIsDisplayed()
+        mainPage.paymentList.assertIsDisplayed()
     }
 
     @Test
     @Feature("Payment Management")
     @Story("Create Payment Request")
-    @Severity(SeverityLevel.NORMAL)
+    @Severity(NORMAL)
     @Description("Create a large payment request")
     fun testCreateLargePayment() {
         val (amount, description) = largePayment()

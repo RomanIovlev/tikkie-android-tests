@@ -1,7 +1,6 @@
 package com.tikkie.pageobjects
 
 import PageProvider
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import com.tikkie.base.BaseTest
 import com.tikkie.utils.*

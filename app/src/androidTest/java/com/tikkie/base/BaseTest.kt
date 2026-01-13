@@ -1,7 +1,6 @@
 package com.tikkie.base
 
 import PageProvider
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.tikkie.MainActivity
 import com.tikkie.pageobjects.MainPage
@@ -19,7 +18,7 @@ abstract class BaseTest : PageProvider {
     val testName = TestName()
     fun openTikkieApp(): MainPage {
         val mainPage = MainPage(this)
-        mainPage.paymentList.first.assertIsDisplayed()
+        mainPage.paymentList.assertFirstIsDisplayed()
         return mainPage
     }
     override val mainPage: MainPage get() = MainPage(this)

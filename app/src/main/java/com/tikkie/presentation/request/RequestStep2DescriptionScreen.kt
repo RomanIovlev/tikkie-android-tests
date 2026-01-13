@@ -180,9 +180,7 @@ fun RequestStep2DescriptionScreen(
                     }
 
                     Surface(
-                        modifier = Modifier
-                            .size(56.dp)
-                            .testTag("btn_share"),
+                        modifier = Modifier.size(56.dp),
                         shape = RoundedCornerShape(28.dp),
                         color = AccentTeal
                     ) {
@@ -204,7 +202,8 @@ fun RequestStep2DescriptionScreen(
                                     onNavigateToPaymentDetails(newPayment.id)
                                 }
                             },
-                            enabled = description.isNotEmpty()
+                            enabled = description.isNotEmpty(),
+                            modifier = Modifier.testTag("btn_share")
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Share,
