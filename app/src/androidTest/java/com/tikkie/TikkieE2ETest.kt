@@ -39,7 +39,7 @@ class TikkieE2ETest : BaseTest() {
         paymentDetailsPage
             .verifyAllDetails(description, amount)
             .backButton.click()
-        mainPage.paymentList.assertIsDisplayed()
+        mainPage.verifyPayment(description, amount)
     }
 
     @Test
@@ -60,10 +60,8 @@ class TikkieE2ETest : BaseTest() {
         val (amount, description) = qePayment()
 
         mainPage.addPaymentButton.click()
-        requestStep1Page
-            .enterAmountAndClickNext(amount)
-        requestStep2Page
-            .enterDescriptionAndShare(description)
+        requestStep1Page.enterAmountAndClickNext(amount)
+        requestStep2Page.enterDescriptionAndShare(description)
         paymentDetailsPage
             .verifyAllDetails(description, amount)
             .backButton.click()
@@ -101,7 +99,7 @@ class TikkieE2ETest : BaseTest() {
         paymentDetailsPage.description
             .assertTextEquals(description)
         paymentDetailsPage.backButton.click()
-        mainPage.paymentList.assertIsDisplayed()
+        mainPage.verifyPayment(description, amount)
     }
 
     @Test
