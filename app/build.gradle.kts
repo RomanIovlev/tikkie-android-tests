@@ -102,7 +102,7 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.9.0")
 
     // Kotlin Coroutines
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
 
     // Koin for DI
     implementation("io.insert-koin:koin-androidx-compose:3.5.6")
